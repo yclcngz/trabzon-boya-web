@@ -587,10 +587,41 @@
     document.getElementById('lb-close').addEventListener('click', closeLb);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
 
+    // Basit ziyaret ve tıklama ölçümü
+    function trackEvent(payload) {
+      try {
+        const body = JSON.stringify(payload);
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' }));
+        } else {
+          fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true });
+        }
+      } catch {}
+    }
+
+    (function () {
+      try {
+        if (!sessionStorage.getItem('mk_v')) {
+          sessionStorage.setItem('mk_v', '1');
+          const ref = (document.referrer || '').toLowerCase();
+          let source = 'direct';
+          if (ref.includes('google.') || ref.includes('yandex.') || ref.includes('bing.')) source = 'google';
+          else if (ref.includes('instagram.') || ref.includes('facebook.') || ref.includes('fb.') || ref.includes('whatsapp') || ref.includes('t.co')) source = 'social';
+          else if (ref && !ref.includes(location.hostname)) source = 'other';
+          trackEvent({ type: 'visit', source });
+        }
+      } catch {}
+
+      document.querySelectorAll('a[href^="tel:"]').forEach(a => a.addEventListener('click', () => trackEvent({ type: 'call' })));
+      document.querySelectorAll('a[href*="wa.me"]').forEach(a => a.addEventListener('click', () => trackEvent({ type: 'whatsapp' })));
+    })();
+
     // WhatsApp teklif
     function sendWhatsAppQuote(e) {
       e.preventDefault();
       const v = id => document.getElementById(id).value.trim();
+      trackEvent({ type: 'whatsapp' });
+      trackEvent({ type: 'quote', detail: v('q-district') + ' • ' + v('q-service') });
       let msg = 'Merhaba Mehmet Usta, web sitenizden ulaşıyorum.\n\n' +
         '*İş:* ' + v('q-service') + '\n*Yapı:* ' + v('q-type') + '\n*İlçe:* ' + v('q-district') + '\n*Malzeme:* ' + v('q-material');
       if (v('q-note')) msg += '\n*Not:* ' + v('q-note');

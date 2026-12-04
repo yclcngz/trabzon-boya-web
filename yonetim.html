@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#470419" />
+  <title>Yönetici Paneli | Mehmet Kont</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen antialiased">
+
+  <!-- ÜST ÇUBUK -->
+  <header class="bg-bordo-900 text-white border-b-4 border-tsmavi-500">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="logo.svg" alt="Mehmet Kont Logo" class="w-10 h-11 object-contain" />
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold leading-tight">Mehmet Kont – Site Takip Paneli</h1>
+          <p class="text-xs sm:text-sm text-tsmavi-300">trabzontadilat.com.tr</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="/" class="bg-bordo-800 hover:bg-bordo-700 text-white text-sm font-bold px-3.5 py-2.5 rounded-xl border border-bordo-600">Siteye Dön</a>
+        <button id="logout-btn" type="button" class="hidden bg-white text-bordo-900 hover:bg-slate-100 text-sm font-extrabold px-3.5 py-2.5 rounded-xl">Çıkış Yap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 sm:py-12">
+
+    <!-- GİRİŞ EKRANI -->
+    <section id="login-box" class="max-w-md mx-auto bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8">
+      <div class="text-center mb-6">
+        <img src="logo.svg" alt="Logo" class="w-16 h-18 mx-auto mb-3" />
+        <h2 class="text-2xl font-extrabold text-slate-900">Yönetici Girişi</h2>
+        <p class="text-slate-600 text-base mt-1">Site istatistiklerini görmek için giriş yapın.</p>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <label class="block">
+          <span class="block text-base font-bold text-slate-800 mb-1.5">Kullanıcı Adı</span>
+          <input id="u-input" type="text" autocomplete="username" required placeholder="mehmetkont"
+                 class="w-full bg-slate-50 border-2 border-slate-300 rounded-xl px-4 py-3.5 text-lg text-slate-900 focus:border-bordo-700 focus:outline-none" />
+        </label>
+
+        <label class="block">
+          <span class="block text-base font-bold text-slate-800 mb-1.5">Şifre</span>
+          <div class="relative">
+            <input id="p-input" type="password" autocomplete="current-password" required placeholder="••••••••"
+                   class="w-full bg-slate-50 border-2 border-slate-300 rounded-xl px-4 py-3.5 pr-24 text-lg text-slate-900 focus:border-bordo-700 focus:outline-none" />
+            <button id="toggle-pass" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-sm font-bold text-bordo-700 bg-bordo-50 px-3 py-1.5 rounded-lg">
+              Göster
+            </button>
+          </div>
+        </label>
+
+        <p id="login-err" class="hidden bg-red-50 border border-red-200 text-red-700 text-base font-semibold px-4 py-3 rounded-xl"></p>
+
+        <button type="submit" class="w-full bg-bordo-700 hover:bg-bordo-600 text-white font-extrabold text-lg py-4 rounded-xl shadow-lg">
+          Giriş Yap
+        </button>
+      </form>
+    </section>
+
+    <!-- İSTATİSTİK PANELİ -->
+    <section id="dashboard" class="hidden space-y-8">
+
+      <!-- Veritabanı uyarı kutusu (henüz bağlanmadıysa) -->
+      <div id="storage-warn" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-5 text-slate-900 space-y-2">
+        <p class="text-lg font-extrabold text-amber-900">Veritabanı bağlantısı henüz yapılmamış</p>
+        <p class="text-base text-amber-900">Sayıların kalıcı olarak kaydedilmesi için Vercel projenizde <strong>Storage → Create Database → Upstash Redis (Ücretsiz)</strong> bağlantısı eklemeniz yeterlidir. Bağladığınız anda sayaçlar otomatik çalışmaya başlar.</p>
+      </div>
+
+      <!-- Başlık + Yenile -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Hoş Geldin, Mehmet Usta</h2>
+          <p class="text-slate-600 text-base mt-0.5">Bugün ve son 7 günde sitene kaç kişinin girdiğini buradan görebilirsin.</p>
+        </div>
+        <button id="refresh-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-tsmavi-600 hover:bg-tsmavi-700 text-white font-extrabold text-base px-5 py-3 rounded-xl shadow">
+          ↻ Sayıları Yenile
+        </button>
+      </div>
+
+      <!-- BUGÜN KARTLARI -->
+      <div>
+        <h3 class="text-lg font-extrabold text-bordo-800 mb-3 uppercase tracking-wide">Bugünün Özeti</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 border-2 border-bordo-200 shadow-sm">
+            <span class="block text-base font-bold text-slate-600">👀 Bugün Siteye Giren</span>
+            <strong id="t-visit" class="block text-4xl font-extrabold text-bordo-800 mt-2">0</strong>
+            <span class="block text-sm text-slate-500 mt-1">Toplam: <b id="all-visit">0</b> kişi</span>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border-2 border-emerald-200 shadow-sm">
+            <span class="block text-base font-bold text-slate-600">💬 WhatsApp'a Tıklayan</span>
+            <strong id="t-wa" class="block text-4xl font-extrabold text-emerald-700 mt-2">0</strong>
+            <span class="block text-sm text-slate-500 mt-1">Toplam: <b id="all-wa">0</b> kez</span>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border-2 border-tsmavi-300 shadow-sm">
+            <span class="block text-base font-bold text-slate-600">📞 Ara Butonuna Basan</span>
+            <strong id="t-call" class="block text-4xl font-extrabold text-tsmavi-700 mt-2">0</strong>
+            <span class="block text-sm text-slate-500 mt-1">Toplam: <b id="all-call">0</b> kez</span>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm">
+            <span class="block text-base font-bold text-slate-600">🔍 Google'dan Gelen</span>
+            <strong id="t-google" class="block text-4xl font-extrabold text-slate-900 mt-2">0</strong>
+            <span class="block text-sm text-slate-500 mt-1">Toplam: <b id="all-google">0</b> kişi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SON 7 GÜN TABLOSU -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-slate-200">
+          <h3 class="text-xl font-extrabold text-slate-900">Son 7 Günlük Durum</h3>
+          <p class="text-sm text-slate-600 mt-0.5">Her gün siteye kaç kişi girdi, kaç kişi WhatsApp veya arama butonuna bastı.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-bordo-900 text-white text-sm sm:text-base">
+                <th class="py-3.5 px-4 font-bold">Tarih</th>
+                <th class="py-3.5 px-4 font-bold">Siteye Giren</th>
+                <th class="py-3.5 px-4 font-bold">WhatsApp</th>
+                <th class="py-3.5 px-4 font-bold">Arama</th>
+                <th class="py-3.5 px-4 font-bold">Google'dan</th>
+              </tr>
+            </thead>
+            <tbody id="days-body" class="divide-y divide-slate-200 text-base font-semibold"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- NEREDEN GELDİLER & EN ÇOK İSTENEN İŞLER -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <h3 class="text-xl font-extrabold text-slate-900 mb-4">Ziyaretçiler Nereden Geldi? (Toplam)</h3>
+          <ul class="space-y-3 text-base">
+            <li class="flex justify-between items-center bg-slate-50 p-3.5 rounded-xl">
+              <span class="font-bold text-slate-700">🔍 Google Arama</span>
+              <strong id="src-google" class="text-xl text-bordo-800">0</strong>
+            </li>
+            <li class="flex justify-between items-center bg-slate-50 p-3.5 rounded-xl">
+              <span class="font-bold text-slate-700">📱 Sosyal Medya / WhatsApp</span>
+              <strong id="src-social" class="text-xl text-bordo-800">0</strong>
+            </li>
+            <li class="flex justify-between items-center bg-slate-50 p-3.5 rounded-xl">
+              <span class="font-bold text-slate-700">🌐 Doğrudan Adres Yazarak</span>
+              <strong id="src-direct" class="text-xl text-bordo-800">0</strong>
+            </li>
+            <li class="flex justify-between items-center bg-slate-50 p-3.5 rounded-xl">
+              <span class="font-bold text-slate-700">🔗 Diğer Siteler</span>
+              <strong id="src-other" class="text-xl text-bordo-800">0</strong>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <h3 class="text-xl font-extrabold text-slate-900 mb-4">Teklif Formundan En Çok Sorulan İşler</h3>
+          <ul id="quotes-list" class="space-y-2.5 text-base">
+            <li class="text-slate-500">Henüz teklif formundan mesaj gönderilmedi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- BİLGİ NOTU -->
+      <div class="bg-bordo-50 border border-bordo-200 rounded-2xl p-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+        <strong class="text-bordo-900">Not:</strong> Google gizlilik kuralları gereği müşterinin Google'a yazdığı tam arama kelimesini (örneğin "Araklı boyacı") hiçbir web sitesi göremez. Bunun yerine bu panelde <strong>kaç kişinin Google'dan geldiğini</strong> ve sitedeki formda <strong>hangi işi / ilçeyi seçtiğini</strong> net olarak takip edebilirsiniz.
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    const loginBox = document.getElementById('login-box');
+    const dashboard = document.getElementById('dashboard');
+    const logoutBtn = document.getElementById('logout-btn');
+    const loginErr = document.getElementById('login-err');
+
+    document.getElementById('toggle-pass').addEventListener('click', function () {
+      const p = document.getElementById('p-input');
+      const show = p.type === 'password';
+      p.type = show ? 'text' : 'password';
+      this.textContent = show ? 'Gizle' : 'Göster';
+    });
+
+    function formatDateTR(iso) {
+      const [y, m, d] = iso.split('-');
+      const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+      return `${Number(d)} ${months[Number(m) - 1]} ${y}`;
+    }
+
+    async function loadStats() {
+      const res = await fetch('/api/stats', { credentials: 'same-origin' });
+      if (res.status === 401) {
+        loginBox.classList.remove('hidden');
+        dashboard.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+        return;
+      }
+      const data = await res.json();
+      if (!data.ok) return;
+
+      loginBox.classList.add('hidden');
+      dashboard.classList.remove('hidden');
+      logoutBtn.classList.remove('hidden');
+
+      document.getElementById('storage-warn').classList.toggle('hidden', data.storageReady);
+
+      const t = data.today || {};
+      const all = data.totals || {};
+
+      document.getElementById('t-visit').textContent = t.visit || 0;
+      document.getElementById('t-wa').textContent = t.whatsapp || 0;
+      document.getElementById('t-call').textContent = t.call || 0;
+      document.getElementById('t-google').textContent = t.src_google || 0;
+
+      document.getElementById('all-visit').textContent = all.visit || 0;
+      document.getElementById('all-wa').textContent = all.whatsapp || 0;
+      document.getElementById('all-call').textContent = all.call || 0;
+      document.getElementById('all-google').textContent = all.src_google || 0;
+
+      document.getElementById('src-google').textContent = all.src_google || 0;
+      document.getElementById('src-social').textContent = all.src_social || 0;
+      document.getElementById('src-direct').textContent = all.src_direct || 0;
+      document.getElementById('src-other').textContent = all.src_other || 0;
+
+      const tbody = document.getElementById('days-body');
+      tbody.innerHTML = (data.days || []).map((d, idx) => `
+        <tr class="${idx === 0 ? 'bg-bordo-50/70' : 'bg-white'}">
+          <td class="py-3.5 px-4 text-slate-900">${idx === 0 ? 'Bugün (' + formatDateTR(d.date) + ')' : formatDateTR(d.date)}</td>
+          <td class="py-3.5 px-4 text-bordo-800 font-extrabold">${d.visit}</td>
+          <td class="py-3.5 px-4 text-emerald-700 font-extrabold">${d.whatsapp}</td>
+          <td class="py-3.5 px-4 text-tsmavi-700 font-extrabold">${d.call}</td>
+          <td class="py-3.5 px-4 text-slate-800">${d.src_google}</td>
+        </tr>
+      `).join('');
+
+      const qList = document.getElementById('quotes-list');
+      if (data.topQuotes && data.topQuotes.length) {
+        qList.innerHTML = data.topQuotes.map(q => `
+          <li class="flex justify-between items-center bg-slate-50 p-3.5 rounded-xl">
+            <span class="font-bold text-slate-800">${q.label.replace(/</g, '&lt;')}</span>
+            <strong class="text-lg text-bordo-800 shrink-0 ml-3">${q.count} kez</strong>
+          </li>
+        `).join('');
+      } else {
+        qList.innerHTML = '<li class="text-slate-500">Henüz teklif formundan mesaj gönderilmedi.</li>';
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginErr.classList.add('hidden');
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({
+          username: document.getElementById('u-input').value,
+          password: document.getElementById('p-input').value,
+        }),
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        loginErr.textContent = data.error || 'Giriş yapılamadı.';
+        loginErr.classList.remove('hidden');
+        return;
+      }
+      loadStats();
+    });
+
+    document.getElementById('refresh-btn').addEventListener('click', loadStats);
+    logoutBtn.addEventListener('click', async () => {
+      await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
+      loadStats();
+    });
+
+    loadStats();
+  </script>
+</body>
+</html>
