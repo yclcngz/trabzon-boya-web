@@ -106,13 +106,15 @@
   <!-- MENÜ -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <a href="#" class="flex items-center gap-2.5 min-w-0">
-        <img src="logo.svg" alt="Mehmet Kont Trabzon Tamirat Tadilat Boya Badana Logosu" width="48" height="53" class="w-10 h-11 sm:w-12 sm:h-[52px] shrink-0 object-contain" />
-        <div class="min-w-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="logo-zoom" type="button" aria-label="Logoyu büyüt" class="shrink-0 cursor-pointer hover:scale-105 transition-transform focus:outline-none">
+          <img src="logo.svg" alt="Mehmet Kont Trabzon Tamirat Tadilat Boya Badana Logosu" width="48" height="53" class="w-10 h-11 sm:w-12 sm:h-[52px] object-contain" />
+        </button>
+        <a href="#" class="min-w-0">
           <span class="block text-base sm:text-xl font-extrabold tracking-tight text-slate-900 leading-none">MEHMET <span class="text-bordo-700">KONT</span></span>
           <span class="block text-[11px] sm:text-xs font-semibold text-tsmavi-600 mt-1 truncate">Tamirat • Tadilat • Boya Badana</span>
-        </div>
-      </a>
+        </a>
+      </div>
 
       <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700" aria-label="Ana menü">
         <a href="#hizmetler" class="hover:text-bordo-700">Hizmetler</a>
@@ -570,15 +572,17 @@
       items.forEach(i => i.classList.toggle('hidden', !(f === 'all' || i.dataset.category.includes(f))));
     }));
 
-    // Resim büyütme
+    // Resim büyütme (galeri + logo)
     const lb = document.getElementById('lightbox');
-    const closeLb = () => { lb.classList.add('hidden'); lb.classList.remove('flex'); };
-    items.forEach(i => i.addEventListener('click', () => {
-      document.getElementById('lightbox-img').src = i.dataset.src;
-      document.getElementById('lightbox-img').alt = i.dataset.caption;
-      document.getElementById('lightbox-caption').textContent = i.dataset.caption;
+    const openLb = (src, caption) => {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-img').alt = caption;
+      document.getElementById('lightbox-caption').textContent = caption;
       lb.classList.remove('hidden'); lb.classList.add('flex');
-    }));
+    };
+    const closeLb = () => { lb.classList.add('hidden'); lb.classList.remove('flex'); };
+    items.forEach(i => i.addEventListener('click', () => openLb(i.dataset.src, i.dataset.caption)));
+    document.getElementById('logo-zoom').addEventListener('click', () => openLb('logo.svg', 'Mehmet Kont – Trabzon Tamirat, Tadilat, Boya, Badana'));
     lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
     document.getElementById('lb-close').addEventListener('click', closeLb);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
