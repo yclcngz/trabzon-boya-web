@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://trabzontadilatboya.com/sitemap.xml
+Sitemap: https://trabzontadilat.com.tr/sitemap.xml
