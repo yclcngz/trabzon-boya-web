@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 132" fill="none">
+  <defs>
+    <linearGradient id="bordoGrad" x1="0" y1="0" x2="60" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9e113c"/>
+      <stop offset="100%" stop-color="#580620"/>
+    </linearGradient>
+    <linearGradient id="maviGrad" x1="60" y1="10" x2="120" y2="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <clipPath id="shieldClip">
+      <path d="M60 6 L110 22 V66 C110 97 86 117 60 126 C34 117 10 97 10 66 V22 L60 6 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Dış Kalkan Gölgesi / Çerçevesi -->
+  <path d="M60 3 L113 20 V66 C113 99 88 120 60 129 C32 120 7 99 7 66 V20 L60 3 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Bordo - Mavi Kalkan İç Dolgusu (Trabzonspor esintili dikey + diyagonal kesim) -->
+  <g clip-path="url(#shieldClip)">
+    <rect x="0" y="0" width="60" height="132" fill="url(#bordoGrad)"/>
+    <rect x="60" y="0" width="60" height="132" fill="url(#maviGrad)"/>
+    <!-- Orta ince ayırıcı şerit -->
+    <rect x="58.5" y="6" width="3" height="120" fill="#ffffff" fill-opacity="0.25"/>
+  </g>
+
+  <!-- Kalkan İç Çizgisi -->
+  <path d="M60 11 L105 25 V65 C105 93 83 111 60 120 C37 111 15 93 15 65 V25 L60 11 Z" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2" fill="none"/>
+
+  <!-- Ev Çatısı (Tadilat / Tamirat) -->
+  <path d="M31 53 L60 30 L89 53" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Boya Rulosu (Boya / Badana) -->
+  <rect x="41" y="57" width="38" height="16" rx="4" fill="#ffffff"/>
+  <path d="M79 65 H85 C87.2 65 89 66.8 89 69 V74 C89 76.2 87.2 78 85 78 H63 C61.3 78 60 79.3 60 81 V86" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <rect x="55.5" y="85" width="9" height="19" rx="4.5" fill="#ffffff"/>
+
+  <!-- Üstte zarif 61 vurgusu -->
+  <text x="60" y="113" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="11" letter-spacing="1.5">61</text>
+</svg>
