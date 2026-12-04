@@ -10,9 +10,9 @@
 
 @layer components {
   .hero-bg {
-    background-color: #0f172a;
-    background-image: radial-gradient(at 0% 0%, rgba(249, 115, 22, .18) 0, transparent 50%),
-                      radial-gradient(at 100% 100%, rgba(14, 165, 233, .15) 0, transparent 50%);
+    background-color: #470419;
+    background-image: radial-gradient(at 0% 0%, rgba(0, 159, 227, .28) 0, transparent 52%),
+                      radial-gradient(at 100% 100%, rgba(158, 17, 60, .45) 0, transparent 55%);
   }
   .service-card { @apply bg-slate-50 rounded-3xl overflow-hidden border border-slate-200 flex flex-col; }
   .service-img { @apply w-full h-52 sm:h-56 object-cover; }
@@ -20,31 +20,31 @@
   .service-text { @apply text-slate-600 text-base mt-2 leading-relaxed; }
 
   .filter-btn { @apply shrink-0 whitespace-nowrap bg-white text-slate-700 border border-slate-200 text-sm font-bold px-4 py-2.5 rounded-xl; }
-  .filter-btn.is-active { @apply bg-orange-600 text-white border-orange-600; }
+  .filter-btn.is-active { @apply bg-bordo-700 text-white border-bordo-700; }
 
   .gallery-item { @apply relative block w-full rounded-2xl overflow-hidden bg-slate-200 text-left; aspect-ratio: 3 / 4; }
   .gallery-item img { @apply absolute inset-0 w-full h-full object-cover; }
-  .gallery-item span { @apply absolute inset-x-0 bottom-0 p-2.5 sm:p-3 text-white text-xs sm:text-sm font-bold bg-gradient-to-t from-slate-950/85 to-transparent; }
+  .gallery-item span { @apply absolute inset-x-0 bottom-0 p-2.5 sm:p-3 text-white text-xs sm:text-sm font-bold bg-gradient-to-t from-bordo-950/90 to-transparent; }
   .gallery-item.hidden { display: none; }
 
   /* iOS'ta odaklanınca zoom olmaması için 16px yazı */
-  .field-label { @apply block text-sm font-bold text-slate-300 mb-1.5; }
-  .field { @apply w-full bg-slate-800 border border-slate-600 rounded-xl px-3.5 py-3 text-base text-white placeholder-slate-500 focus:border-orange-500 focus:outline-none; }
+  .field-label { @apply block text-sm font-bold text-tsmavi-300 mb-1.5; }
+  .field { @apply w-full bg-bordo-800 border border-bordo-600 rounded-xl px-3.5 py-3 text-base text-white placeholder-bordo-200/60 focus:border-tsmavi-400 focus:outline-none; }
 
   .district { @apply bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-500; }
-  .district b { @apply block text-sm text-slate-900 font-extrabold; }
+  .district b { @apply block text-sm text-bordo-800 font-extrabold; }
 
   .faq { @apply bg-white border border-slate-200 rounded-2xl p-4 sm:p-5; }
   .faq summary { @apply font-extrabold text-slate-900 cursor-pointer text-base list-none flex justify-between gap-3; }
-  .faq summary::after { content: "+"; @apply text-orange-600 text-xl leading-none; }
+  .faq summary::after { content: "+"; @apply text-bordo-700 text-xl leading-none; }
   .faq[open] summary::after { content: "–"; }
   .faq summary::-webkit-details-marker { display: none; }
   .faq p { @apply text-slate-600 text-base mt-3 leading-relaxed; }
 
   .ba-slider { position: relative; overflow: hidden; user-select: none; touch-action: pan-y; }
   .ba-before { position: absolute; inset: 0 auto 0 0; width: 50%; overflow: hidden; }
-  .ba-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #f97316; transform: translateX(-50%); z-index: 20; cursor: ew-resize; }
-  .ba-handle-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 9999px; background: #f97316; color: #fff; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center; border: 3px solid #fff; }
+  .ba-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #009fe3; transform: translateX(-50%); z-index: 20; cursor: ew-resize; }
+  .ba-handle-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 9999px; background: #820c30; color: #fff; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center; border: 3px solid #38bdf8; }
 
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
